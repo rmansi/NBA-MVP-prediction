@@ -1,4 +1,4 @@
-# Predicting the NBA MVP — Web Scraping to Backtested Models
+# Predicting the NBA MVP - Web Scraping to Backtested Models
 ***
 
 I built this project to learn the whole path from raw web pages to a model I could actually evaluate: scraping three kinds of tables from Basketball Reference, cleaning and joining them into one dataset, and predicting each season's MVP vote share. The question sounds simple ("who will win MVP?"), but it turned out to be a good lesson in choosing the right metric, avoiding leakage when testing over time, and checking that my evaluation code was measuring what I thought it was.
