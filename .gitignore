@@ -1,0 +1,11 @@
+ Scraped pages and generated data (Sports Reference data isn't redistributed)
+mvp/
+player/
+team/
+*.csv
+
+# Python / Jupyter / IDE
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.idea/
