@@ -27,7 +27,7 @@ I built this project to learn the whole path from raw web pages to a model I cou
 | **Data** | Basketball Reference, 1991–2025 seasons: per-game player stats, MVP voting, team standings |
 | **Rows** | 16,377 player-seasons after cleaning |
 | **Evaluation** | Season-by-season backtest (1996–2025), always training only on earlier seasons |
-| **Best model** | Random forest — mean average precision (AP) 0.741; top pick was the actual MVP in 16 of 30 seasons |
+| **Best model** | Random forest — mean average precision (AP) 0.740; top pick was the actual MVP in 16 of 30 seasons |
 | **Baseline** | Ridge regression — mean AP 0.727; top pick correct in 10 of 30 seasons |
 
 ```
@@ -128,7 +128,7 @@ All numbers are averaged over the 30 backtest seasons (1996–2025).
 |---|---|---|---|
 | Ridge | Box score + team | 0.721 | 10 / 30 |
 | Ridge | + era-adjusted ratios | 0.727 | 10 / 30 |
-| **Random forest** | + era-adjusted ratios | **0.741** | **16 / 30** |
+| **Random forest** | + era-adjusted ratios | **0.740** | **16 / 30** |
 
 ![Average precision per season for Ridge and random forest, 1996–2025](images/ap_by_season.png)
 
@@ -138,10 +138,10 @@ A few things I noticed:
 - **The random forest is more consistent.** Its worst season was 0.49 (2008), while Ridge dropped to about 0.36 in both 1997 and 1999. The averages are close, but the random forest has fewer very bad seasons.
 - **The random forest is better at the part that matters most.** Its mean AP is only slightly higher, but it put the real MVP first in 16 seasons compared with 10 for Ridge.
 - **Era-adjusted ratios helped a little** (0.721 → 0.727 for Ridge).
-- **The biggest misses are pass-first guards on winning teams.** Steve Nash (MVP in 2005 and 2006) was predicted as low as 47th, and Jason Kidd, who finished 2nd in 2002, was predicted 52nd. Their value showed up in team results more than in their own scoring, which a box-score model struggles to capture.
+- **The Ridge model's biggest misses are pass-first guards on winning teams.** Steve Nash (MVP in 2005 and 2006) was predicted as low as 47th, and Jason Kidd, who finished 2nd in 2002, was predicted 52nd. Their value showed up in team results more than in their own scoring, which a box-score model struggles to capture. The random forest handled them better; its biggest misses were Chris Paul in 2021 (predicted 37th), Joakim Noah in 2014 (34th) and Kevin Garnett in 2008 (26th).
 - **2025 as an example:** Ridge ranked Giannis Antetokounmpo, Nikola Jokić and Shai Gilgeous-Alexander as its top three — exactly the real top three, but in the wrong order (SGA won).
 
-**A bug I found while checking my results.** My first version of the `backtest` function fitted the model passed in but called `reg.predict` instead of `model.predict`. For the random forest run, that meant the predictions actually came from a Ridge model that had already been trained on data through 2024 — so earlier seasons were being predicted by a model that had seen them. That run reported 0.752. After fixing it, the honest random forest score is **0.741**. The difference is small, but it was a good reminder that a leak can make results look better without looking suspicious.
+**A bug I found while checking my results.** My first version of the `backtest` function fitted the model passed in but called `reg.predict` instead of `model.predict`. For the random forest run, that meant the predictions actually came from a Ridge model that had already been trained on data through 2024 — so earlier seasons were being predicted by a model that had seen them. That run reported 0.752. After fixing it, the honest random forest score is **0.740**. The difference is small, but it was a good reminder that a leak can make results look better without looking suspicious.
 
 ## 8. How to Run
 
@@ -149,8 +149,8 @@ A few things I noticed:
 
 **1. Set up the environment**
 ```bash
-git clone https://github.com/rmansi/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/rmansi/NBA-MVP-prediction.git
+cd NBA-MVP-prediction
 python -m venv .venv
 .venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
